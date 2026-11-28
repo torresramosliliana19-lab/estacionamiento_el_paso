@@ -4,7 +4,7 @@
                Network-first con fallback a cache para CDN
    ══════════════════════════════════════════════════════════ */
 
-const CACHE_NAME  = 'elpaso-v1';
+const CACHE_NAME  = 'elpaso-v5';
 const LOCAL_URLS  = [
   './index.html',
   './manifest.json',

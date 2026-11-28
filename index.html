@@ -399,7 +399,8 @@
       display: flex; justify-content: center;
       margin: .5rem 0 1rem;
     }
-    .qr-wrap canvas, .qr-wrap img { border-radius: 8px; }
+    .qr-wrap canvas, .qr-wrap img { display: block; }
+    .qr-quiet { background: #fff; padding: 16px; border-radius: 10px; line-height: 0; }
     .ticket-info { display: flex; flex-direction: column; gap: .5rem; margin-bottom: .8rem; }
     .ticket-row {
       display: flex; justify-content: space-between; align-items: center;
@@ -675,8 +676,173 @@
     .bt-status-bar.error { background: var(--red-bg); border-color: rgba(239,68,68,.2); color: var(--red); }
     .bt-status-bar.ok    { background: var(--green-bg); border-color: rgba(34,197,94,.2); color: var(--green); }
 
+    /* ─── PENSIÓN ─────────────────────────────────────────────── */
+    .pension-panel {
+      background: var(--amber-bg);
+      border: 1px solid rgba(245,158,11,.25);
+      border-radius: 10px;
+      padding: .9rem .9rem .1rem;
+      margin-bottom: .9rem;
+    }
+    .pension-panel .pp-title {
+      font-size: .8rem; font-weight: 700; color: var(--amber);
+      margin-bottom: .7rem; display: flex; align-items: center; gap: .4rem;
+    }
+    .price-input-wrap { position: relative; }
+    .price-input-wrap .cur {
+      position: absolute; left: .9rem; top: 50%; transform: translateY(-50%);
+      color: var(--muted); font-weight: 700; pointer-events: none;
+    }
+    .price-input-wrap input { padding-left: 1.8rem !important; }
+    .badge.amber { background: var(--amber-bg); color: var(--amber); }
+    .manual-pay {
+      background: var(--amber-bg);
+      border: 1px solid rgba(245,158,11,.25);
+      border-radius: 10px;
+      padding: .8rem;
+      margin: .4rem 0 .8rem;
+    }
+    .manual-pay label { display:block; font-size:.78rem; font-weight:700; color: var(--amber); margin-bottom:.4rem; }
+    .manual-pay input {
+      width: 100%; background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 8px; padding: .7rem .9rem .7rem 1.8rem; color: var(--text);
+      font-family: inherit; font-size: 1.2rem; font-weight: 700;
+    }
+    .manual-pay input:focus { outline: none; border-color: var(--amber); }
+
+    /* ─── REPORTES ────────────────────────────────────────────── */
+    .rep-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem;
+      margin-bottom: .8rem;
+    }
+    .rep-tabs .filter-btn { padding: .5rem .3rem; text-align: center; }
+    .rep-nav {
+      display: flex; align-items: center; gap: .5rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: .5rem; margin-bottom: .8rem;
+    }
+    .rep-nav .arrow {
+      width: 38px; height: 38px; flex-shrink: 0;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg2); color: var(--text); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .rep-nav .arrow:disabled { opacity: .3; cursor: not-allowed; }
+    .rep-nav .rep-label {
+      flex: 1; text-align: center; font-weight: 700; font-size: .9rem;
+      position: relative; cursor: pointer;
+    }
+    .rep-nav .rep-label small { display: block; font-weight: 500; font-size: .7rem; color: var(--muted); }
+    .rep-nav .rep-label input {
+      position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer;
+    }
+    .rep-kpis {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem;
+      margin-bottom: .8rem;
+    }
+    .rep-kpi {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: .8rem .9rem;
+    }
+    .rep-kpi .k { font-size: .68rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .rep-kpi .v { font-size: 1.35rem; font-weight: 800; margin-top: .2rem; font-variant-numeric: tabular-nums; }
+    .rep-kpi .s { font-size: .7rem; color: var(--muted); margin-top: .1rem; }
+    .rep-kpi.hero { grid-column: span 2; }
+    .rep-kpi.hero .v { font-size: 2rem; color: var(--green); }
+    .rep-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: .9rem; margin-bottom: .8rem;
+    }
+    .rep-card h4 { font-size: .8rem; font-weight: 700; margin-bottom: .2rem; }
+    .rep-card .sub { font-size: .7rem; color: var(--muted); margin-bottom: .7rem; }
+    .rep-chart {
+      display: flex; align-items: flex-end; gap: 2px;
+      height: 140px; padding-top: .4rem;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .rep-bar-slot {
+      flex: 1; height: 100%; display: flex; align-items: flex-end;
+      cursor: pointer; min-width: 0;
+    }
+    .rep-bar {
+      width: 100%; background: var(--blue);
+      border-radius: 4px 4px 0 0; min-height: 0;
+      transition: height .35s ease, background var(--t);
+    }
+    .rep-bar-slot:hover .rep-bar, .rep-bar-slot.sel .rep-bar { background: var(--blue-lt); }
+    .rep-axis { display: flex; gap: 2px; margin-top: .3rem; }
+    .rep-axis span {
+      flex: 1; min-width: 0; text-align: center;
+      font-size: .58rem; color: var(--muted); overflow: hidden; white-space: nowrap;
+    }
+    .rep-tip {
+      min-height: 1.2rem; font-size: .78rem; color: var(--text);
+      text-align: center; margin-top: .5rem; font-variant-numeric: tabular-nums;
+    }
+    .rep-tip .m { color: var(--muted); }
+    .rep-split { display: flex; flex-direction: column; gap: .5rem; }
+    .rep-split-row { display: flex; align-items: center; gap: .6rem; font-size: .8rem; }
+    .rep-split-row .nm { width: 70px; color: var(--muted); }
+    .rep-split-row .track { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.07); overflow: hidden; }
+    .rep-split-row .fill { height: 100%; border-radius: 4px; }
+    .rep-split-row .amt { width: 92px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .rep-table { width: 100%; border-collapse: collapse; font-size: .78rem; font-variant-numeric: tabular-nums; }
+    .rep-table th {
+      text-align: left; color: var(--muted); font-weight: 700; font-size: .66rem;
+      text-transform: uppercase; letter-spacing: .04em;
+      padding: .35rem .3rem; border-bottom: 1px solid var(--border);
+    }
+    .rep-table td { padding: .45rem .3rem; border-bottom: 1px solid var(--border); }
+    .rep-table tr:last-child td { border-bottom: none; }
+    .rep-table .r { text-align: right; }
+    .rep-table tfoot td { font-weight: 800; border-top: 1px solid rgba(255,255,255,.15); }
+    .rep-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: .8rem; }
+    .rep-actions .btn { margin: 0; min-height: 44px; font-size: .85rem; }
+    .rep-print-head { display: none; }
+
     /* ─── PRINT STYLES ────────────────────────────────────────── */
     @media print {
+      body.printing-report { overflow: visible; height: auto; display: block; }
+      body.printing-report .main { overflow: visible; padding: 0; }
+      body.printing-report .view { display: none !important; }
+      body.printing-report #view-reportes { display: block !important; }
+      body.printing-report .rep-tabs,
+      body.printing-report .rep-nav,
+      body.printing-report .rep-actions,
+      body.printing-report .modal-overlay,
+      body.printing-report #toast { display: none !important; }
+      body.printing-report .rep-print-head { display: block; margin-bottom: 1rem; color: #111; }
+      body.printing-report .rep-kpi,
+      body.printing-report .rep-card { background: #fff; border: 1px solid #ccc; color: #111; break-inside: avoid; }
+      body.printing-report .rep-kpi .k,
+      body.printing-report .rep-kpi .s,
+      body.printing-report .rep-card .sub,
+      body.printing-report .rep-axis span,
+      body.printing-report .rep-table th { color: #555; }
+      body.printing-report .rep-kpi .v,
+      body.printing-report .rep-table td { color: #111; }
+      body.printing-report .rep-bar { background: #1a56db !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body.printing-report .rep-tip { display: none; }
+    }
+    @media print {
+      /* Al imprimir un ticket/recibo: ocultar la pantalla de fondo y las demás ventanas */
+      body[data-print] { overflow: visible; height: auto; display: block; }
+      body[data-print] .main,
+      body[data-print] #toast { display: none !important; }
+      body[data-print="modal-ticket"] .modal-overlay:not(#modal-ticket),
+      body[data-print="modal-recibo"] .modal-overlay:not(#modal-recibo) { display: none !important; }
+      body[data-print] .modal-overlay.open { backdrop-filter: none; padding: 0; }
+      body[data-print] .modal { animation: none; max-height: none; overflow: visible; border: none; max-width: 340px; margin: 0 auto; background: #fff; }
+      body[data-print] .modal-header { display: none; }
+      body[data-print] .ticket { background: #fff; color: #111; border: 1px solid #ccc; }
+      body[data-print] .ticket .k,
+      body[data-print] .ticket .pay-label,
+      body[data-print] .ticket-schedule,
+      body[data-print] .ticket > div[style*="muted"] { color: #555 !important; }
+      body[data-print] .pay-amount,
+      body[data-print] #rcb-total2 { color: #111 !important; }
+      body[data-print] .spot-badge { background: none; color: #111; border: 1px solid #111; }
+
       body { background: white; color: black; }
       .bottom-nav, .app-header, .btn, .modal-close { display: none !important; }
       .modal-overlay.open { position: static; background: none; display: block !important; }
@@ -760,16 +926,46 @@
         </div>
 
         <div class="form-group">
-          <label>Número de placa (opcional)</label>
-          <input type="text" id="inp-placa" placeholder="Ej. ABC-123-D" maxlength="10"
+          <label>Número de placa (opcional, máx. 7 caracteres)</label>
+          <input type="text" id="inp-placa" placeholder="Ej. ABC123D" maxlength="7"
+                 autocapitalize="characters" autocomplete="off"
+                 oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9Ñ]/g, '').slice(0, 7)"
                  style="text-transform:uppercase;" />
         </div>
 
         <div class="form-group">
           <label>Asignar lugar</label>
-          <select id="inp-spot">
+          <select id="inp-spot" onchange="onSpotSelectChange()">
             <option value="auto">Asignar automáticamente</option>
           </select>
+        </div>
+
+        <!-- Panel visible solo cuando se elige "Pensión" -->
+        <div class="pension-panel" id="pension-panel" style="display:none;">
+          <div class="pp-title"><i class="fa-solid fa-id-card"></i> Datos de la pensión</div>
+
+          <div class="form-group">
+            <label>Lugar para la pensión</label>
+            <select id="inp-pension-spot">
+              <option value="auto">Asignar automáticamente</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Nombre o referencia del pensionado (opcional)</label>
+            <input type="text" id="inp-pension-name" placeholder="Ej. Juan Pérez · Pensión mensual" maxlength="40" />
+          </div>
+
+          <div class="form-group">
+            <label>Precio a cobrar (MXN) — lo define el administrador</label>
+            <div class="price-input-wrap">
+              <span class="cur">$</span>
+              <input type="number" id="inp-pension-price" placeholder="0.00" min="0" step="0.01" inputmode="decimal" />
+            </div>
+            <div style="font-size:.7rem; color:var(--muted); margin-top:.35rem;">
+              Puedes dejarlo vacío y capturarlo al momento del cobro.
+            </div>
+          </div>
         </div>
 
         <button class="btn btn-primary" id="btn-generar" onclick="generarEntrada()">
@@ -801,6 +997,12 @@
         <button class="btn btn-primary" id="btn-scan" onclick="toggleScanner()">
           <i class="fa-solid fa-camera"></i> <span id="btn-scan-txt">Activar Cámara</span>
         </button>
+
+        <label class="btn btn-outline" style="margin-top:.6rem; cursor:pointer;">
+          <i class="fa-solid fa-image"></i> Leer QR desde una foto
+          <input type="file" id="inp-qr-photo" accept="image/*" capture="environment"
+                 style="display:none;" onchange="leerQRDeFoto(this)" />
+        </label>
 
         <div style="text-align:center; color:var(--muted); font-size:.78rem; margin:.7rem 0;">— o ingresa el número manualmente —</div>
 
@@ -838,6 +1040,58 @@
       <div class="hist-list" id="hist-list"></div>
     </div>
 
+    <!-- REPORTES -->
+    <div class="view" id="view-reportes">
+      <div class="rep-print-head">
+        <div style="font-size:1.2rem; font-weight:800;">Estacionamiento "El Paso" — Reporte de ingresos</div>
+        <div id="rep-print-range" style="font-size:.85rem;"></div>
+      </div>
+
+      <div class="rep-tabs">
+        <button class="filter-btn active" data-period="dia"    onclick="setReportPeriod('dia',this)">Día</button>
+        <button class="filter-btn"        data-period="semana" onclick="setReportPeriod('semana',this)">Semana</button>
+        <button class="filter-btn"        data-period="mes"    onclick="setReportPeriod('mes',this)">Mes</button>
+        <button class="filter-btn"        data-period="anio"   onclick="setReportPeriod('anio',this)">Año</button>
+      </div>
+
+      <div class="rep-nav">
+        <button class="arrow" onclick="shiftReport(-1)" title="Periodo anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="rep-label" title="Elegir fecha">
+          <span id="rep-label">—</span>
+          <small id="rep-sublabel">Toca para elegir fecha</small>
+          <input type="date" id="rep-date" onchange="pickReportDate(this.value)" />
+        </div>
+        <button class="arrow" id="rep-next" onclick="shiftReport(1)" title="Periodo siguiente"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+
+      <div class="rep-kpis" id="rep-kpis"></div>
+
+      <div class="rep-card">
+        <h4 id="rep-chart-title">Ingresos</h4>
+        <div class="sub" id="rep-chart-sub">MXN cobrados</div>
+        <div class="rep-chart" id="rep-chart" role="img"></div>
+        <div class="rep-axis" id="rep-axis"></div>
+        <div class="rep-tip" id="rep-tip"></div>
+      </div>
+
+      <div class="rep-card">
+        <h4>Ingresos por tipo de servicio</h4>
+        <div class="sub">Por hora vs. pensión</div>
+        <div class="rep-split" id="rep-split"></div>
+      </div>
+
+      <div class="rep-card">
+        <h4 id="rep-table-title">Desglose</h4>
+        <div class="sub" id="rep-table-sub"></div>
+        <div id="rep-table-wrap"></div>
+      </div>
+
+      <div class="rep-actions">
+        <button class="btn btn-outline" onclick="exportReportCSV()"><i class="fa-solid fa-file-csv"></i> Exportar CSV</button>
+        <button class="btn btn-outline" onclick="printReport()"><i class="fa-solid fa-print"></i> Imprimir / PDF</button>
+      </div>
+    </div>
+
   </main>
 
   <!-- ─── BOTTOM NAV ─────────────────────────────────────────── -->
@@ -853,6 +1107,9 @@
     </button>
     <button class="nav-btn" onclick="showView('historial',this)">
       <i class="fa-solid fa-clock-rotate-left"></i><span>Historial</span>
+    </button>
+    <button class="nav-btn" onclick="showView('reportes',this)">
+      <i class="fa-solid fa-chart-column"></i><span>Reportes</span>
     </button>
   </nav>
 
@@ -894,7 +1151,11 @@
           </div>
           <div class="ticket-row">
             <span class="k"><i class="fa-solid fa-peso-sign" style="width:16px;"></i> Tarifa</span>
-            <span class="v">$20 / hora</span>
+            <span class="v" id="tkt-tarifa">$20 / hora</span>
+          </div>
+          <div class="ticket-row" id="tkt-pension-row" style="display:none;">
+            <span class="k"><i class="fa-solid fa-id-card" style="width:16px;"></i> Pensionado</span>
+            <span class="v" id="tkt-pension-name">—</span>
           </div>
         </div>
 
@@ -934,7 +1195,25 @@
 
         <div class="ticket-divider"></div>
 
+        <!-- Precio manual (solo pensión) -->
+        <div class="manual-pay" id="manual-pay" style="display:none;">
+          <label><i class="fa-solid fa-user-shield"></i> Precio a cobrar (lo captura el administrador)</label>
+          <div class="price-input-wrap">
+            <span class="cur">$</span>
+            <input type="number" id="inp-pay-manual" min="0" step="0.01" inputmode="decimal"
+                   placeholder="0.00" oninput="onManualPriceInput()" />
+          </div>
+        </div>
+
         <div class="pay-detail">
+          <div class="pay-row">
+            <span class="k">Tipo</span>
+            <span class="v" id="pay-tipo">Por hora</span>
+          </div>
+          <div class="pay-row" id="pay-pension-row" style="display:none;">
+            <span class="k">Pensionado</span>
+            <span class="v" id="pay-pension-name">—</span>
+          </div>
           <div class="pay-row">
             <span class="k">Ticket</span>
             <span class="v" id="pay-id" style="font-family:monospace; font-size:.8rem;"></span>
@@ -959,13 +1238,13 @@
             <span class="k">Tiempo total</span>
             <span class="v" id="pay-duration"></span>
           </div>
-          <div class="pay-row">
+          <div class="pay-row" id="pay-hours-row">
             <span class="k">Horas cobradas</span>
             <span class="v" id="pay-hours"></span>
           </div>
           <div class="pay-row">
-            <span class="k">Tarifa por hora</span>
-            <span class="v">$20.00 MXN</span>
+            <span class="k">Tarifa</span>
+            <span class="v" id="pay-tarifa">$20.00 MXN / hora</span>
           </div>
           <div class="pay-row" style="font-size:.9rem;">
             <span class="k" style="font-weight:700; color:var(--text);">TOTAL</span>
@@ -979,6 +1258,90 @@
       </button>
       <button class="btn btn-outline" onclick="closeModal('modal-pago'); stopScan();">
         Cancelar
+      </button>
+    </div>
+  </div>
+
+  <!-- ─── MODAL RECIBO (SALIDA) ─────────────────────────────── -->
+  <div class="modal-overlay" id="modal-recibo">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-receipt" style="color:var(--green);"></i> Recibo de Pago</h3>
+        <button class="modal-close" onclick="closeModal('modal-recibo')">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="ticket">
+        <div class="ticket-brand">El Paso</div>
+        <div class="ticket-address">Porfirio Díaz 11, Centro, 90000 Tlaxcala de Xicohténcatl Tlax</div>
+        <div class="ticket-schedule">Lunes - Domingo · 9:00 am - 8:00 pm</div>
+
+        <div class="pay-label" style="margin:.4rem 0 0;">Total pagado</div>
+        <div class="pay-amount" style="margin:.2rem 0 .2rem;" id="rcb-total">$0.00</div>
+        <div class="ticket-id" id="rcb-id" style="margin-top:.2rem;">ELP---------</div>
+
+        <div class="ticket-divider"></div>
+
+        <div class="ticket-info">
+          <div class="ticket-row" id="rcb-tipo-row" style="display:none;">
+            <span class="k"><i class="fa-solid fa-id-card" style="width:16px;"></i> Tipo</span>
+            <span class="v"><span class="badge amber">Pensión</span></span>
+          </div>
+          <div class="ticket-row" id="rcb-pension-row" style="display:none;">
+            <span class="k"><i class="fa-solid fa-user" style="width:16px;"></i> Pensionado</span>
+            <span class="v" id="rcb-pension-name">—</span>
+          </div>
+          <div class="ticket-row">
+            <span class="k"><i class="fa-solid fa-parking" style="width:16px;"></i> Lugar</span>
+            <span class="v"><span class="spot-badge" id="rcb-spot">-</span></span>
+          </div>
+          <div class="ticket-row">
+            <span class="k"><i class="fa-solid fa-car" style="width:16px;"></i> Placa</span>
+            <span class="v" id="rcb-placa">—</span>
+          </div>
+          <div class="ticket-row">
+            <span class="k"><i class="fa-solid fa-calendar" style="width:16px;"></i> Fecha</span>
+            <span class="v" id="rcb-date">--/--/----</span>
+          </div>
+          <div class="ticket-row">
+            <span class="k"><i class="fa-solid fa-clock" style="width:16px;"></i> Entrada</span>
+            <span class="v" id="rcb-entry">--:--</span>
+          </div>
+          <div class="ticket-row">
+            <span class="k"><i class="fa-solid fa-right-from-bracket" style="width:16px;"></i> Salida</span>
+            <span class="v" id="rcb-exit">--:--</span>
+          </div>
+          <div class="ticket-row">
+            <span class="k"><i class="fa-solid fa-hourglass-half" style="width:16px;"></i> Tiempo</span>
+            <span class="v" id="rcb-duration">—</span>
+          </div>
+          <div class="ticket-row" id="rcb-hours-row">
+            <span class="k"><i class="fa-solid fa-stopwatch" style="width:16px;"></i> Horas cobradas</span>
+            <span class="v" id="rcb-hours">—</span>
+          </div>
+          <div class="ticket-row">
+            <span class="k"><i class="fa-solid fa-peso-sign" style="width:16px;"></i> Tarifa</span>
+            <span class="v" id="rcb-tarifa">$20 / hora</span>
+          </div>
+        </div>
+
+        <div class="ticket-divider"></div>
+        <div class="ticket-row" style="font-size:.95rem;">
+          <span class="k" style="font-weight:800; color:var(--text);">TOTAL</span>
+          <span class="v" id="rcb-total2" style="color:var(--green);">$0.00 MXN</span>
+        </div>
+        <div class="ticket-divider"></div>
+        <div style="font-size:.72rem; color:var(--muted); text-align:center;">
+          Gracias por su preferencia
+        </div>
+      </div>
+
+      <button class="btn btn-primary" onclick="abrirOpcionesImpresion('salida')">
+        <i class="fa-solid fa-print"></i> Imprimir Recibo
+      </button>
+      <button class="btn btn-outline" onclick="closeModal('modal-recibo')">
+        <i class="fa-solid fa-check"></i> Listo
       </button>
     </div>
   </div>
@@ -1086,8 +1449,15 @@
     localStorage.setItem('parkcontrol_v2', JSON.stringify(state));
   }
 
+  // Fecha LOCAL (YYYY-MM-DD). Antes se usaba toISOString(), que está en UTC:
+  // en México, después de las 6 pm ya devolvía el día siguiente.
   function today() {
-    return new Date().toISOString().slice(0, 10);
+    return localDateKey(new Date());
+  }
+
+  function localDateKey(d) {
+    const pad = n => String(n).padStart(2,'0');
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
   }
 
   let state = loadState();
@@ -1111,15 +1481,35 @@
     return `${TICKET_PREFIX}-${date}-`;
   }
 
+  // Formato: PARK|id|entrada|lugar|placa|tipo   (tipo: H = por hora, P = pensión)
+  // Los tickets viejos (sin tipo) se leen como "por hora".
   function encodeQR(t) {
-    return `PARK|${t.id}|${t.entryTime}|${t.spot}|${t.plate||''}`;
+    // Sin milisegundos en la hora para que el QR tenga menos datos (menos denso)
+    const entry = String(t.entryTime).replace(/\.\d{3}Z$/, 'Z');
+    return `PARK|${t.id}|${entry}|${t.spot}|${t.plate||''}|${isPension(t) ? 'P' : 'H'}`;
   }
 
   function decodeQR(raw) {
+    raw = String(raw || '').trim();
+    // También aceptar un QR que solo contenga el folio (ej. "ELP-20261127-6898")
+    if (/^[A-Z]{3}-\d{8}-\d{4}$/i.test(raw)) return { id: raw.toUpperCase(), onlyId: true };
     if (!raw || !raw.startsWith('PARK|')) return null;
     const p = raw.split('|');
     if (p.length < 4) return null;
-    return { id: p[1], entryTime: p[2], spot: parseInt(p[3]), plate: p[4]||'' };
+    return { id: p[1], entryTime: p[2], spot: parseInt(p[3]), plate: p[4]||'',
+             type: p[5] === 'P' ? 'pension' : 'hora' };
+  }
+
+  function isPension(t) { return t && t.type === 'pension'; }
+
+  function fmtMoney(n) {
+    const v = Number(n) || 0;
+    return '$' + v.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function escapeHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c =>
+      ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   }
 
   function calcCost(entryISO, exitDate) {
@@ -1186,6 +1576,7 @@
     if (name === 'entrada')    renderEntrada();
     if (name === 'historial')  renderHistorial('todos');
     if (name === 'salida')     { stopScan(); initManualPrefix(); }
+    if (name === 'reportes')   renderReport();
   }
 
   /* ════════════════════════════════════════════════════════════
@@ -1201,7 +1592,12 @@
 
     document.getElementById('stat-libre').textContent = free;
     document.getElementById('stat-ocup').textContent  = occ;
-    document.getElementById('stat-rev').textContent   = `$${state.todayRevenue}`;
+    // Ingresos de hoy calculados desde los tickets pagados (hora local)
+    const todayKey = today();
+    const revToday = Object.values(state.tickets)
+      .filter(t => t.status === 'paid' && t.exitTime && localDateKey(new Date(t.exitTime)) === todayKey)
+      .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+    document.getElementById('stat-rev').textContent   = '$' + Math.round(revToday).toLocaleString('es-MX');
     document.getElementById('cap-pct').textContent    = pct + '%';
 
     const bar = document.getElementById('cap-bar');
@@ -1215,8 +1611,9 @@
       const n = i + 1;
       const btn = document.createElement('button');
       btn.className = 'spot-btn ' + (tid ? 'ocupado' : 'libre');
-      btn.innerHTML = `<i class="fa-solid ${tid ? 'fa-car' : 'fa-square-parking'}"></i>${n}`;
-      btn.title = tid ? `Lugar ${n} - Ocupado` : `Lugar ${n} - Libre`;
+      const pen = tid && isPension(state.tickets[tid]);
+      btn.innerHTML = `<i class="fa-solid ${tid ? (pen ? 'fa-id-card' : 'fa-car') : 'fa-square-parking'}"></i>${n}`;
+      btn.title = tid ? `Lugar ${n} - Ocupado${pen ? ' (pensión)' : ''}` : `Lugar ${n} - Libre`;
       if (tid) btn.onclick = () => showSpotInfo(n, tid);
       map.appendChild(btn);
     });
@@ -1235,14 +1632,17 @@
     occList.innerHTML = occupied.map(({ spot, tid }) => {
       const t = state.tickets[tid];
       const { diffMin } = calcCost(t.entryTime);
+      const badge = isPension(t)
+        ? `<span class="badge amber"><i class="fa-solid fa-id-card"></i> Pensión</span>`
+        : `<span class="badge red"><i class="fa-solid fa-car"></i> Ocupado</span>`;
       return `
         <div class="spot-info-row" onclick="showSpotInfo(${spot},'${tid}')">
           <div class="spot-num">${spot}</div>
           <div class="spot-info-body">
             <div class="sib-id">${tid}</div>
-            <div class="sib-time">Entrada: ${fmtTime(t.entryTime)} · ${fmtDuration(diffMin)}</div>
+            <div class="sib-time">${isPension(t) && t.pensionName ? escapeHtml(t.pensionName) + ' · ' : ''}Entrada: ${fmtTime(t.entryTime)} · ${fmtDuration(diffMin)}</div>
           </div>
-          <span class="badge red"><i class="fa-solid fa-car"></i> Ocupado</span>
+          ${badge}
         </div>`;
     }).join('');
   }
@@ -1257,10 +1657,14 @@
         </div>
         <div class="pay-detail">
           <div class="pay-row"><span class="k">Ticket</span><span class="v" style="font-family:monospace; font-size:.8rem;">${t.id}</span></div>
+          <div class="pay-row"><span class="k">Tipo</span><span class="v">${isPension(t) ? '<span class="badge amber">Pensión</span>' : 'Por hora'}</span></div>
+          ${isPension(t) && t.pensionName ? `<div class="pay-row"><span class="k">Pensionado</span><span class="v">${escapeHtml(t.pensionName)}</span></div>` : ''}
           <div class="pay-row"><span class="k">Placa</span><span class="v">${t.plate || '—'}</span></div>
-          <div class="pay-row"><span class="k">Entrada</span><span class="v">${fmtTime(t.entryTime)}</span></div>
+          <div class="pay-row"><span class="k">Entrada</span><span class="v">${fmtDate(t.entryTime)} ${fmtTime(t.entryTime)}</span></div>
           <div class="pay-row"><span class="k">Tiempo</span><span class="v">${fmtDuration(diffMin)}</span></div>
-          <div class="pay-row"><span class="k">Importe actual</span><span class="v green">$${amount}.00</span></div>
+          <div class="pay-row"><span class="k">${isPension(t) ? 'Precio de pensión' : 'Importe actual'}</span><span class="v green">${
+            isPension(t) ? (t.pensionPrice != null ? fmtMoney(t.pensionPrice) : 'Por definir') : fmtMoney(amount)
+          }</span></div>
         </div>
       </div>
       <button class="btn btn-green" onclick="closeModal('modal-spot'); cargarPago('${t.id}');">
@@ -1281,29 +1685,65 @@
     msg.textContent = `${free} lugar${free !== 1 ? 'es' : ''} disponible${free !== 1 ? 's' : ''}.`;
     btnG.disabled   = free === 0;
 
-    sel.innerHTML = '<option value="auto">Asignar automáticamente</option>';
-    state.spots.forEach((tid, i) => {
-      if (!tid) {
-        const o = document.createElement('option');
-        o.value = i + 1;
-        o.textContent = `Lugar ${i + 1}`;
-        sel.appendChild(o);
-      }
-    });
+    const prevSel = sel.value;
+    const freeOptions = state.spots
+      .map((tid, i) => tid ? '' : `<option value="${i + 1}">Lugar ${i + 1}</option>`)
+      .join('');
+
+    sel.innerHTML =
+      '<option value="auto">Asignar automáticamente</option>' +
+      '<option value="pension">Pensión</option>' +
+      (freeOptions ? `<optgroup label="Lugares libres">${freeOptions}</optgroup>` : '');
+    if ([...sel.options].some(o => o.value === prevSel)) sel.value = prevSel;
+
+    const pSel = document.getElementById('inp-pension-spot');
+    const prevP = pSel.value;
+    pSel.innerHTML = '<option value="auto">Asignar automáticamente</option>' + freeOptions;
+    if ([...pSel.options].some(o => o.value === prevP)) pSel.value = prevP;
+
+    onSpotSelectChange();
+  }
+
+  // Muestra u oculta el panel de pensión según la opción elegida
+  function onSpotSelectChange() {
+    const isPen = document.getElementById('inp-spot').value === 'pension';
+    document.getElementById('pension-panel').style.display = isPen ? 'block' : 'none';
+    const btn = document.getElementById('btn-generar');
+    btn.innerHTML = isPen
+      ? '<i class="fa-solid fa-id-card"></i> Registrar Pensión'
+      : '<i class="fa-solid fa-qrcode"></i> Generar Ticket con QR';
   }
 
   function generarEntrada() {
     const free = freeSpots();
     if (free === 0) { toast('No hay lugares disponibles', 'var(--red)'); return; }
 
-    const placaRaw = document.getElementById('inp-placa').value.trim().toUpperCase();
+    const placaRaw = document.getElementById('inp-placa').value.toUpperCase().replace(/[^A-Z0-9Ñ]/g, '').slice(0, 7);
     const spotSel  = document.getElementById('inp-spot').value;
+    const isPen    = spotSel === 'pension';
+
+    // Para pensión, el lugar se toma del selector del panel de pensión
+    const chosen = isPen ? document.getElementById('inp-pension-spot').value : spotSel;
+
+    let pensionPrice = null;
+    let pensionName  = '';
+    if (isPen) {
+      const rawPrice = document.getElementById('inp-pension-price').value.trim();
+      if (rawPrice !== '') {
+        pensionPrice = parseFloat(rawPrice);
+        if (!isFinite(pensionPrice) || pensionPrice < 0) {
+          toast('Ingresa un precio válido para la pensión', 'var(--red)'); return;
+        }
+        pensionPrice = Math.round(pensionPrice * 100) / 100;
+      }
+      pensionName = document.getElementById('inp-pension-name').value.trim();
+    }
 
     let spotIdx;
-    if (spotSel === 'auto') {
+    if (chosen === 'auto') {
       spotIdx = state.spots.indexOf(null);
     } else {
-      spotIdx = parseInt(spotSel) - 1;
+      spotIdx = parseInt(chosen) - 1;
       if (state.spots[spotIdx] !== null) {
         toast('Ese lugar ya está ocupado', 'var(--red)'); return;
       }
@@ -1313,7 +1753,12 @@
     const now   = new Date().toISOString();
     const spot  = spotIdx + 1;
 
-    const ticket = { id, spot, plate: placaRaw, entryTime: now, status: 'active', exitTime: null, amount: 0 };
+    const ticket = {
+      id, spot, plate: placaRaw, entryTime: now, status: 'active', exitTime: null, amount: 0,
+      type: isPen ? 'pension' : 'hora',
+      pensionPrice: isPen ? pensionPrice : null,
+      pensionName:  isPen ? pensionName  : ''
+    };
     state.tickets[id] = ticket;
     state.spots[spotIdx] = id;
     saveState();
@@ -1324,22 +1769,34 @@
     document.getElementById('tkt-entry').textContent = fmtTime(now);
     document.getElementById('tkt-date').textContent  = fmtDate(now);
     document.getElementById('tkt-placa').textContent = placaRaw || '—';
+    document.getElementById('tkt-tarifa').textContent = isPen
+      ? `Pensión · ${pensionPrice != null ? fmtMoney(pensionPrice) : 'precio por definir'}`
+      : `$${PRICE_PER_HR} / hora`;
+    document.getElementById('tkt-pension-row').style.display = isPen && pensionName ? 'flex' : 'none';
+    document.getElementById('tkt-pension-name').textContent  = pensionName || '—';
 
+    // QR más fácil de leer: negro sobre blanco, nivel de corrección M (menos denso que H)
+    // y con margen blanco ("zona de silencio") para que la cámara lo detecte sobre el fondo oscuro.
     const qrWrap = document.getElementById('qr-container');
-    qrWrap.innerHTML = '';
-    new QRCode(qrWrap, {
+    qrWrap.innerHTML = '<div class="qr-quiet"></div>';
+    new QRCode(qrWrap.firstChild, {
       text:           encodeQR(ticket),
-      width:          180,
-      height:         180,
-      colorDark:      '#1e293b',
-      colorLight:     '#f8fafc',
-      correctLevel:   QRCode.CorrectLevel.H
+      width:          200,
+      height:         200,
+      colorDark:      '#000000',
+      colorLight:     '#ffffff',
+      correctLevel:   QRCode.CorrectLevel.M
     });
 
     document.getElementById('inp-placa').value = '';
+    if (isPen) {
+      document.getElementById('inp-pension-price').value = '';
+      document.getElementById('inp-pension-name').value  = '';
+      document.getElementById('inp-spot').value = 'auto';
+    }
     renderEntrada();
     openModal('modal-ticket');
-    toast(`✓ Lugar ${spot} registrado`, 'var(--green)');
+    toast(`✓ Lugar ${spot} registrado${isPen ? ' (pensión)' : ''}`, 'var(--green)');
   }
 
   /* ════════════════════════════════════════════════════════════
@@ -1358,7 +1815,6 @@
     const ph     = document.getElementById('scan-placeholder');
     const overlay = document.getElementById('scan-overlay');
     const status = document.getElementById('scan-status');
-    const btnTxt = document.getElementById('btn-scan-txt');
 
     // Causa muy común de que "no se habilite" la cámara en Android:
     // getUserMedia solo funciona en un contexto seguro (HTTPS o localhost).
@@ -1381,8 +1837,12 @@
 
     // Intento 1: cámara trasera exacta. Si el dispositivo no la soporta con
     // esa restricción exacta (común en algunos Android), reintenta más flexible.
-    getScannerStream({ video: { facingMode: { exact: 'environment' } } })
-      .catch(() => getScannerStream({ video: { facingMode: 'environment' } }))
+    // Se pide más resolución (la predeterminada, 640×480, se queda corta para leer un QR
+    // impreso o en pantalla, sobre todo con la webcam de una laptop).
+    const HD = { width: { ideal: 1280 }, height: { ideal: 720 } };
+    getScannerStream({ video: { facingMode: { exact: 'environment' }, ...HD } })
+      .catch(() => getScannerStream({ video: { facingMode: 'environment', ...HD } }))
+      .catch(() => getScannerStream({ video: HD }))
       .catch(() => getScannerStream({ video: true }))
       .then(stream => {
         scanStream    = stream;
@@ -1398,24 +1858,58 @@
 
         status.textContent  = 'Apunta la cámara al código QR del ticket…';
         status.className    = 'scanner-status scanning';
-        btnTxt.textContent  = 'Detener Cámara';
-        document.getElementById('btn-scan').innerHTML = '<i class="fa-solid fa-stop"></i> Detener Cámara';
+        // (antes btnTxt podía ser null y lanzaba un error que detenía el escáner)
+        document.getElementById('btn-scan').innerHTML =
+          '<i class="fa-solid fa-stop"></i> <span id="btn-scan-txt">Detener Cámara</span>';
 
         const canvas = document.getElementById('scanner-canvas');
-        const ctx    = canvas.getContext('2d');
+        const ctx    = canvas.getContext('2d', { willReadFrequently: true });
 
-        scanInterval = setInterval(() => {
-          if (video.readyState < 2) return;
-          canvas.width  = video.videoWidth;
-          canvas.height = video.videoHeight;
-          ctx.drawImage(video, 0, 0);
-          const img  = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const code = jsQR(img.data, img.width, img.height, { inversionAttempts: 'dontInvert' });
-          if (code) {
-            status.textContent = '✓ Código detectado';
-            status.className   = 'scanner-status found';
-            stopScan();
-            setTimeout(() => procesarQR(code.data), 200);
+        // Lector nativo del navegador (Chrome Android / Safari recientes): más rápido y tolerante.
+        let detector = null;
+        if ('BarcodeDetector' in window) {
+          try { detector = new BarcodeDetector({ formats: ['qr_code'] }); } catch { detector = null; }
+        }
+
+        let busy = false, frame = 0;
+        const onFound = data => {
+          status.textContent = '✓ Código detectado';
+          status.className   = 'scanner-status found';
+          stopScan();
+          setTimeout(() => procesarQR(data), 200);
+        };
+
+        scanInterval = setInterval(async () => {
+          if (busy || !scannerActive || video.readyState < 2 || !video.videoWidth) return;
+          busy = true;
+          try {
+            // 1) Detector nativo
+            if (detector) {
+              try {
+                const found = await detector.detect(video);
+                if (found && found.length && found[0].rawValue) { onFound(found[0].rawValue); return; }
+              } catch { detector = null; }   // si falla una vez, usar solo jsQR
+            }
+            if (typeof jsQR !== 'function') return;
+
+            // 2) jsQR: alterna entre el cuadro completo (reducido) y el centro (zona del marco)
+            const vw = video.videoWidth, vh = video.videoHeight;
+            frame++;
+            let sx = 0, sy = 0, sw = vw, sh = vh;
+            if (frame % 2 === 0) {                       // recorte central = más píxeles por módulo
+              const side = Math.round(Math.min(vw, vh) * 0.75);
+              sx = Math.round((vw - side) / 2); sy = Math.round((vh - side) / 2); sw = sh = side;
+            }
+            const scale = Math.min(1, 800 / Math.max(sw, sh));
+            canvas.width  = Math.round(sw * scale);
+            canvas.height = Math.round(sh * scale);
+            ctx.drawImage(video, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+            const img  = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            // attemptBoth: también lee QR en pantallas con colores invertidos
+            const code = jsQR(img.data, img.width, img.height, { inversionAttempts: 'attemptBoth' });
+            if (code && code.data) onFound(code.data);
+          } finally {
+            busy = false;
           }
         }, 300);
       })
@@ -1434,6 +1928,58 @@
       });
   }
 
+  // Lee el QR de una foto o imagen (respaldo cuando la cámara en vivo no enfoca bien)
+  async function leerQRDeFoto(input) {
+    const file = input.files && input.files[0];
+    input.value = '';
+    if (!file) return;
+    stopScan();
+    const status = document.getElementById('scan-status');
+    status.textContent = 'Leyendo la imagen…';
+    status.className   = 'scanner-status scanning';
+    try {
+      const url = URL.createObjectURL(file);
+      const img = await new Promise((res, rej) => {
+        const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url;
+      });
+      let data = null;
+
+      if ('BarcodeDetector' in window) {
+        try {
+          const found = await new BarcodeDetector({ formats: ['qr_code'] }).detect(img);
+          if (found && found.length) data = found[0].rawValue;
+        } catch {}
+      }
+      if (!data && typeof jsQR === 'function') {
+        const c = document.createElement('canvas');
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        // Probar a varios tamaños: las fotos de celular son enormes y jsQR rinde mejor más chico
+        for (const max of [1000, 1600, 700, 2400]) {
+          const s = Math.min(1, max / Math.max(img.width, img.height));
+          c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          const d = ctx.getImageData(0, 0, c.width, c.height);
+          const code = jsQR(d.data, d.width, d.height, { inversionAttempts: 'attemptBoth' });
+          if (code && code.data) { data = code.data; break; }
+        }
+      }
+      URL.revokeObjectURL(url);
+
+      if (data) {
+        status.textContent = '✓ Código detectado';
+        status.className   = 'scanner-status found';
+        procesarQR(data);
+      } else {
+        status.textContent = 'No se encontró un QR en la imagen. Intenta con una foto más cercana y nítida.';
+        status.className   = 'scanner-status';
+      }
+    } catch (e) {
+      console.error(e);
+      status.textContent = 'No se pudo leer la imagen.';
+      status.className   = 'scanner-status';
+    }
+  }
+
   function getScannerStream(constraints) {
     return navigator.mediaDevices.getUserMedia(constraints);
   }
@@ -1450,7 +1996,8 @@
     overlay.style.display = 'none';
     document.getElementById('scan-status').textContent = '';
     document.getElementById('scan-status').className   = 'scanner-status';
-    document.getElementById('btn-scan').innerHTML = '<i class="fa-solid fa-camera"></i> Activar Cámara';
+    document.getElementById('btn-scan').innerHTML =
+      '<i class="fa-solid fa-camera"></i> <span id="btn-scan-txt">Activar Cámara</span>';
   }
 
   // Precarga el prefijo (p. ej. "ELP-20260915-") en la búsqueda rápida de Salida
@@ -1491,53 +2038,106 @@
   function procesarQR(raw) {
     const decoded = decodeQR(raw);
     if (!decoded) { toast('QR no reconocido', 'var(--red)'); return; }
-    cargarPago(decoded.id, decoded);
+    cargarPago(decoded.id, decoded.onlyId ? undefined : decoded);
   }
+
+  let pendingTicket = null;
 
   function cargarPago(ticketId, fallback) {
     let t = state.tickets[ticketId];
 
     if (!t && fallback) {
       // ticket no encontrado localmente, usar datos del QR
-      t = { id: fallback.id, spot: fallback.spot, plate: fallback.plate, entryTime: fallback.entryTime, status: 'active' };
+      t = { id: fallback.id, spot: fallback.spot, plate: fallback.plate, entryTime: fallback.entryTime,
+            status: 'active', type: fallback.type || 'hora', pensionPrice: null, pensionName: '' };
     }
     if (!t) { toast('Ticket no encontrado: ' + ticketId, 'var(--red)'); return; }
     if (t.status === 'paid') { toast('Ticket ya fue pagado', 'var(--amber)'); return; }
 
     const now = new Date();
-    const { diffMin, hours, amount } = calcCost(t.entryTime, now);
+    const { diffMin, hours, amount: hourlyAmount } = calcCost(t.entryTime, now);
+    const pen = isPension(t);
+    const btn = document.getElementById('btn-confirmar-pago');
 
+    document.getElementById('pay-tipo').innerHTML        = pen ? '<span class="badge amber">Pensión</span>' : 'Por hora';
+    document.getElementById('pay-pension-row').style.display = pen && t.pensionName ? 'flex' : 'none';
+    document.getElementById('pay-pension-name').textContent  = t.pensionName || '—';
     document.getElementById('pay-id').textContent       = t.id;
     document.getElementById('pay-spot').textContent     = `Lugar ${t.spot}`;
     document.getElementById('pay-placa').textContent    = t.plate || '—';
-    document.getElementById('pay-entry').textContent    = fmtTime(t.entryTime);
+    document.getElementById('pay-entry').textContent    = pen ? `${fmtDate(t.entryTime)} ${fmtTime(t.entryTime)}` : fmtTime(t.entryTime);
     document.getElementById('pay-exit').textContent     = fmtTime(now.toISOString());
     document.getElementById('pay-duration').textContent = fmtDuration(diffMin);
+    document.getElementById('pay-hours-row').style.display = pen ? 'none' : 'flex';
     document.getElementById('pay-hours').textContent    = `${hours} hora${hours !== 1 ? 's' : ''} (fracción incluida)`;
-    document.getElementById('pay-total').textContent    = amount;
-    document.getElementById('pay-total2').textContent   = `$${amount}.00`;
-    document.getElementById('pay-sublabel').textContent = `${hours} hora${hours !== 1 ? 's' : ''} × $${PRICE_PER_HR} MXN`;
+    document.getElementById('pay-tarifa').textContent   = pen ? 'Pensión (precio manual)' : `$${PRICE_PER_HR}.00 MXN / hora`;
 
-    document.getElementById('btn-confirmar-pago').dataset.tid = t.id;
-    // store exit time temporarily
-    document.getElementById('btn-confirmar-pago').dataset.exit = now.toISOString();
-    document.getElementById('btn-confirmar-pago').dataset.amount = amount;
+    // Pensión: el administrador captura el precio (se precarga el definido en la entrada)
+    const manualBox = document.getElementById('manual-pay');
+    const manualInp = document.getElementById('inp-pay-manual');
+    manualBox.style.display = pen ? 'block' : 'none';
+    manualInp.value = pen && t.pensionPrice != null ? t.pensionPrice : '';
+
+    btn.dataset.tid  = t.id;
+    btn.dataset.exit = now.toISOString();   // hora de salida temporal
+    btn.dataset.pension = pen ? '1' : '0';
+    btn.disabled = false;
+
+    if (pen) {
+      onManualPriceInput();
+      if (t.pensionPrice == null) setTimeout(() => manualInp.focus(), 300);
+    } else {
+      setPayTotal(hourlyAmount, `${hours} hora${hours !== 1 ? 's' : ''} × $${PRICE_PER_HR} MXN`);
+    }
+
+    // Si el ticket vino solo del QR (no existe localmente), se guarda al confirmar el pago
+    pendingTicket = state.tickets[t.id] ? null : t;
 
     openModal('modal-pago');
+  }
+
+  function setPayTotal(amount, sublabel) {
+    const v = Number(amount) || 0;
+    document.getElementById('pay-total').textContent  = v.toLocaleString('es-MX', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    document.getElementById('pay-total2').textContent = fmtMoney(v);
+    document.getElementById('pay-sublabel').textContent = sublabel;
+    document.getElementById('btn-confirmar-pago').dataset.amount = v;
+  }
+
+  function onManualPriceInput() {
+    const raw = document.getElementById('inp-pay-manual').value.trim();
+    const v = parseFloat(raw);
+    const ok = raw !== '' && isFinite(v) && v >= 0;
+    setPayTotal(ok ? v : 0, ok ? 'Pensión · precio capturado por el administrador' : 'Captura el precio de la pensión');
+    document.getElementById('btn-confirmar-pago').disabled = !ok;
   }
 
   function confirmarPago() {
     const btn    = document.getElementById('btn-confirmar-pago');
     const tid    = btn.dataset.tid;
     const exit   = btn.dataset.exit;
-    const amount = parseInt(btn.dataset.amount);
 
-    const t = state.tickets[tid];
+    let amount;
+    if (btn.dataset.pension === '1') {
+      amount = parseFloat(document.getElementById('inp-pay-manual').value);
+      if (!isFinite(amount) || amount < 0) { toast('Captura un precio válido', 'var(--red)'); return; }
+      amount = Math.round(amount * 100) / 100;
+    } else {
+      amount = parseFloat(btn.dataset.amount);
+    }
+
+    let t = state.tickets[tid];
+    if (!t && pendingTicket && pendingTicket.id === tid) {
+      t = pendingTicket;
+      state.tickets[tid] = t;
+    }
+    pendingTicket = null;
     if (!t) { toast('Error: ticket no encontrado', 'var(--red)'); return; }
+    if (isPension(t)) t.pensionPrice = amount;
 
-    // Liberar lugar
+    // Liberar lugar (solo si ese lugar realmente lo ocupa este ticket)
     const spotIdx = t.spot - 1;
-    state.spots[spotIdx] = null;
+    if (state.spots[spotIdx] === t.id) state.spots[spotIdx] = null;
 
     // Marcar como pagado
     t.status   = 'paid';
@@ -1555,10 +2155,38 @@
     stopScan();
     renderDashboard();
 
-    toast(`✓ Pago confirmado: $${amount} MXN · Lugar ${t.spot} liberado`, 'var(--green)');
+    toast(`✓ Pago confirmado: ${fmtMoney(amount)} MXN · Lugar ${t.spot} liberado`, 'var(--green)');
 
-    // Ofrecer impresión de recibo
-    setTimeout(() => abrirOpcionesImpresion('salida'), 600);
+    // Mostrar el recibo (mismo estilo que el ticket de entrada)
+    mostrarRecibo(t.id);
+  }
+
+  let currentReceiptId = null;
+
+  function mostrarRecibo(tid) {
+    const t = state.tickets[tid];
+    if (!t) return;
+    currentReceiptId = tid;
+    const pen = isPension(t);
+    const { diffMin, hours } = calcCost(t.entryTime, new Date(t.exitTime));
+
+    document.getElementById('rcb-total').textContent    = fmtMoney(t.amount);
+    document.getElementById('rcb-total2').textContent   = `${fmtMoney(t.amount)} MXN`;
+    document.getElementById('rcb-id').textContent       = t.id;
+    document.getElementById('rcb-tipo-row').style.display    = pen ? 'flex' : 'none';
+    document.getElementById('rcb-pension-row').style.display = pen && t.pensionName ? 'flex' : 'none';
+    document.getElementById('rcb-pension-name').textContent  = t.pensionName || '—';
+    document.getElementById('rcb-spot').textContent     = t.spot;
+    document.getElementById('rcb-placa').textContent    = t.plate || '—';
+    document.getElementById('rcb-date').textContent     = fmtDate(t.exitTime);
+    document.getElementById('rcb-entry').textContent    = pen ? `${fmtDate(t.entryTime)} ${fmtTime(t.entryTime)}` : fmtTime(t.entryTime);
+    document.getElementById('rcb-exit').textContent     = fmtTime(t.exitTime);
+    document.getElementById('rcb-duration').textContent = fmtDuration(diffMin);
+    document.getElementById('rcb-hours-row').style.display = pen ? 'none' : 'flex';
+    document.getElementById('rcb-hours').textContent    = `${hours} (fracción incluida)`;
+    document.getElementById('rcb-tarifa').textContent   = pen ? 'Pensión' : `$${PRICE_PER_HR} / hora`;
+
+    openModal('modal-recibo');
   }
 
   /* ════════════════════════════════════════════════════════════
@@ -1568,7 +2196,7 @@
 
   function filterHist(filter, btn) {
     currentFilter = filter;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.hist-filters .filter-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     renderHistorial(filter);
   }
@@ -1596,7 +2224,10 @@
     list.innerHTML = filtered.map(t => {
       const isActive = t.status === 'active';
       const { diffMin, amount } = calcCost(t.entryTime, t.exitTime ? new Date(t.exitTime) : null);
-      const amountDisplay = isActive ? `~$${amount}` : `$${t.amount}`;
+      const pen = isPension(t);
+      const amountDisplay = isActive
+        ? (pen ? (t.pensionPrice != null ? fmtMoney(t.pensionPrice) : 'Pensión') : `~${fmtMoney(amount)}`)
+        : fmtMoney(t.amount);
       return `
         <div class="hist-item" onclick="${isActive ? `cargarPago('${t.id}')` : `showTicketDetail('${t.id}')`}">
           <div class="hist-icon ${isActive ? 'active' : 'paid'}">
@@ -1605,14 +2236,14 @@
           <div class="hist-info">
             <div class="hist-id">${t.id}</div>
             <div class="hist-meta">
-              Lugar ${t.spot} · ${t.plate || 'Sin placa'} · ${fmtTime(t.entryTime)}
+              ${pen ? 'Pensión · ' : ''}Lugar ${t.spot} · ${t.plate || 'Sin placa'} · ${fmtDate(t.entryTime)} ${fmtTime(t.entryTime)}
               ${t.exitTime ? ` → ${fmtTime(t.exitTime)}` : ` · ${fmtDuration(diffMin)}`}
             </div>
           </div>
           <div class="hist-right">
             <div class="hist-amount">${amountDisplay}</div>
-            <span class="badge ${isActive ? 'red' : 'green'}" style="font-size:.65rem;">
-              ${isActive ? 'Activo' : 'Pagado'}
+            <span class="badge ${isActive ? (pen ? 'amber' : 'red') : 'green'}" style="font-size:.65rem;">
+              ${isActive ? (pen ? 'Pensión' : 'Activo') : 'Pagado'}
             </span>
           </div>
         </div>`;
@@ -1631,16 +2262,325 @@
         <div class="ticket-divider"></div>
         <div class="pay-detail">
           <div class="pay-row"><span class="k">Ticket</span><span class="v" style="font-family:monospace; font-size:.8rem;">${t.id}</span></div>
+          <div class="pay-row"><span class="k">Tipo</span><span class="v">${isPension(t) ? '<span class="badge amber">Pensión</span>' : 'Por hora'}</span></div>
+          ${isPension(t) && t.pensionName ? `<div class="pay-row"><span class="k">Pensionado</span><span class="v">${escapeHtml(t.pensionName)}</span></div>` : ''}
           <div class="pay-row"><span class="k">Lugar</span><span class="v">Lugar ${t.spot}</span></div>
           <div class="pay-row"><span class="k">Placa</span><span class="v">${t.plate||'—'}</span></div>
           <div class="pay-row"><span class="k">Entrada</span><span class="v">${fmtDate(t.entryTime)} ${fmtTime(t.entryTime)}</span></div>
-          <div class="pay-row"><span class="k">Salida</span><span class="v">${fmtTime(t.exitTime)}</span></div>
+          <div class="pay-row"><span class="k">Salida</span><span class="v">${fmtDate(t.exitTime)} ${fmtTime(t.exitTime)}</span></div>
           <div class="pay-row"><span class="k">Duración</span><span class="v">${fmtDuration(diffMin)}</span></div>
-          <div class="pay-row"><span class="k">Total cobrado</span><span class="v green">$${t.amount}.00 MXN</span></div>
+          <div class="pay-row"><span class="k">Total cobrado</span><span class="v green">${fmtMoney(t.amount)} MXN</span></div>
           <div class="pay-row"><span class="k">Estado</span><span class="v"><span class="badge green">Pagado</span></span></div>
         </div>
-      </div>`;
+      </div>
+      <button class="btn btn-primary" onclick="closeModal('modal-spot'); mostrarRecibo('${t.id}');">
+        <i class="fa-solid fa-receipt"></i> Ver / Imprimir Recibo
+      </button>`;
     openModal('modal-spot');
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     REPORTES — día, semana, mes y año
+     Los ingresos se cuentan en la fecha de PAGO (hora de salida).
+  ════════════════════════════════════════════════════════════ */
+  const MESES      = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const MESES_CORT = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+  const DIAS_CORT  = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+
+  let reportPeriod = 'dia';
+  let reportRef    = new Date();
+  let reportCache  = null;
+
+  function setReportPeriod(p, btn) {
+    reportPeriod = p;
+    document.querySelectorAll('.rep-tabs .filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderReport();
+  }
+
+  function shiftReport(dir) {
+    const d = new Date(reportRef);
+    if (reportPeriod === 'dia')    d.setDate(d.getDate() + dir);
+    if (reportPeriod === 'semana') d.setDate(d.getDate() + 7 * dir);
+    if (reportPeriod === 'mes')    { d.setDate(1); d.setMonth(d.getMonth() + dir); }
+    if (reportPeriod === 'anio')   { d.setMonth(0, 1); d.setFullYear(d.getFullYear() + dir); }
+    reportRef = d;
+    renderReport();
+  }
+
+  function pickReportDate(val) {
+    if (!val) return;
+    const [y, m, d] = val.split('-').map(Number);
+    reportRef = new Date(y, m - 1, d);
+    renderReport();
+  }
+
+  // Devuelve inicio/fin del periodo y sus "cubetas" para la gráfica
+  function getReportRange(period, ref) {
+    const r = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate());
+    let start, end, buckets = [];
+
+    if (period === 'dia') {
+      start = r;
+      end   = new Date(r); end.setDate(end.getDate() + 1);
+      for (let h = 0; h < 24; h++) {
+        buckets.push({ label: String(h), long: `${String(h).padStart(2,'0')}:00 – ${String(h).padStart(2,'0')}:59`, key: h });
+      }
+    } else if (period === 'semana') {
+      const dow = (r.getDay() + 6) % 7;            // lunes = 0
+      start = new Date(r); start.setDate(r.getDate() - dow);
+      end   = new Date(start); end.setDate(start.getDate() + 7);
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(start); d.setDate(start.getDate() + i);
+        buckets.push({ label: DIAS_CORT[i], long: `${DIAS_CORT[i]} ${d.getDate()} ${MESES_CORT[d.getMonth()]}`, key: localDateKey(d) });
+      }
+    } else if (period === 'mes') {
+      start = new Date(r.getFullYear(), r.getMonth(), 1);
+      end   = new Date(r.getFullYear(), r.getMonth() + 1, 1);
+      const days = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate();
+      for (let i = 1; i <= days; i++) {
+        const d = new Date(r.getFullYear(), r.getMonth(), i);
+        buckets.push({ label: (i === 1 || i % 5 === 0) ? String(i) : '', long: `${i} de ${MESES[d.getMonth()]}`, key: localDateKey(d) });
+      }
+    } else { // anio
+      start = new Date(r.getFullYear(), 0, 1);
+      end   = new Date(r.getFullYear() + 1, 0, 1);
+      for (let m = 0; m < 12; m++) {
+        buckets.push({ label: MESES_CORT[m].charAt(0), long: `${MESES[m]} ${r.getFullYear()}`, key: m });
+      }
+    }
+    return { start, end, buckets };
+  }
+
+  function bucketKeyFor(period, d) {
+    if (period === 'dia')  return d.getHours();
+    if (period === 'anio') return d.getMonth();
+    return localDateKey(d);
+  }
+
+  function reportLabel(period, start, end) {
+    const last = new Date(end); last.setDate(last.getDate() - 1);
+    const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+    if (period === 'dia') {
+      return cap(start.toLocaleDateString('es-MX', { weekday:'long', day:'numeric', month:'long', year:'numeric' }));
+    }
+    if (period === 'semana') {
+      const sameMonth = start.getMonth() === last.getMonth();
+      return `${start.getDate()}${sameMonth ? '' : ' ' + MESES_CORT[start.getMonth()]} – ${last.getDate()} ${MESES_CORT[last.getMonth()]} ${last.getFullYear()}`;
+    }
+    if (period === 'mes') return cap(`${MESES[start.getMonth()]} ${start.getFullYear()}`);
+    return String(start.getFullYear());
+  }
+
+  function computeReport() {
+    const { start, end, buckets } = getReportRange(reportPeriod, reportRef);
+    const paid = Object.values(state.tickets).filter(t => {
+      if (t.status !== 'paid' || !t.exitTime) return false;
+      const d = new Date(t.exitTime);
+      return d >= start && d < end;
+    }).sort((a, b) => new Date(a.exitTime) - new Date(b.exitTime));
+
+    const byKey = new Map(buckets.map(b => [b.key, { ...b, total: 0, count: 0 }]));
+    let total = 0, totalHora = 0, totalPension = 0, nHora = 0, nPension = 0, minutesHora = 0;
+
+    paid.forEach(t => {
+      const amt = Number(t.amount) || 0;
+      total += amt;
+      if (isPension(t)) { totalPension += amt; nPension++; }
+      else {
+        totalHora += amt; nHora++;
+        minutesHora += calcCost(t.entryTime, new Date(t.exitTime)).diffMin;
+      }
+      const b = byKey.get(bucketKeyFor(reportPeriod, new Date(t.exitTime)));
+      if (b) { b.total += amt; b.count++; }
+    });
+
+    const series = [...byKey.values()];
+    const peak = series.reduce((p, b) => (b.total > (p ? p.total : 0) ? b : p), null);
+
+    // ¿El periodo siguiente ya es futuro?
+    const now = new Date();
+    return {
+      start, end, paid, series, total, totalHora, totalPension, nHora, nPension,
+      count: paid.length,
+      avgTicket: paid.length ? total / paid.length : 0,
+      avgMinHora: nHora ? Math.round(minutesHora / nHora) : 0,
+      peak,
+      isCurrentOrFuture: end > now
+    };
+  }
+
+  function renderReport() {
+    const R = computeReport();
+    reportCache = R;
+
+    // Encabezado del periodo
+    const label = reportLabel(reportPeriod, R.start, R.end);
+    document.getElementById('rep-label').textContent = label;
+    document.getElementById('rep-print-range').textContent =
+      `Periodo: ${label} · Generado el ${new Date().toLocaleString('es-MX')}`;
+    document.getElementById('rep-sublabel').textContent =
+      R.isCurrentOrFuture ? 'Periodo actual · toca para elegir fecha' : 'Toca para elegir fecha';
+    document.getElementById('rep-next').disabled = R.isCurrentOrFuture;
+    document.getElementById('rep-date').value = localDateKey(reportRef);
+
+    // KPIs
+    const peakTxt = R.peak && R.peak.total > 0 ? R.peak.long : '—';
+    const peakName = { dia:'Hora pico', semana:'Mejor día', mes:'Mejor día', anio:'Mejor mes' }[reportPeriod];
+    document.getElementById('rep-kpis').innerHTML = `
+      <div class="rep-kpi hero">
+        <div class="k">Ingresos del periodo</div>
+        <div class="v">${fmtMoney(R.total)}</div>
+        <div class="s">${R.count} cobro${R.count !== 1 ? 's' : ''} · MXN</div>
+      </div>
+      <div class="rep-kpi">
+        <div class="k">Promedio por cobro</div>
+        <div class="v">${fmtMoney(R.avgTicket)}</div>
+      </div>
+      <div class="rep-kpi">
+        <div class="k">Estancia promedio</div>
+        <div class="v">${R.nHora ? fmtDuration(R.avgMinHora) : '—'}</div>
+        <div class="s">Solo servicio por hora</div>
+      </div>
+      <div class="rep-kpi">
+        <div class="k">Pensiones cobradas</div>
+        <div class="v">${R.nPension}</div>
+        <div class="s">${fmtMoney(R.totalPension)}</div>
+      </div>
+      <div class="rep-kpi">
+        <div class="k">${peakName}</div>
+        <div class="v" style="font-size:1rem; line-height:1.35;">${peakTxt}</div>
+        <div class="s">${R.peak && R.peak.total > 0 ? fmtMoney(R.peak.total) : 'Sin cobros'}</div>
+      </div>`;
+
+    // Gráfica de barras
+    const chartTitle = { dia:'Ingresos por hora', semana:'Ingresos por día', mes:'Ingresos por día', anio:'Ingresos por mes' }[reportPeriod];
+    document.getElementById('rep-chart-title').textContent = chartTitle;
+    document.getElementById('rep-chart-sub').textContent = 'MXN cobrados · toca una barra para ver el detalle';
+
+    // Para el reporte diario, mostrar solo el rango con actividad (mínimo el horario 9–20 h)
+    let series = R.series;
+    if (reportPeriod === 'dia') {
+      const active = series.filter(b => b.count > 0).map(b => b.key);
+      const lo = Math.min(8, ...active), hi = Math.max(20, ...active);
+      series = series.filter(b => b.key >= lo && b.key <= hi)
+        .map(b => ({ ...b, label: b.key % 2 === 0 ? String(b.key) : '' }));
+    }
+    const max = Math.max(...series.map(b => b.total), 0);
+    const chart = document.getElementById('rep-chart');
+    chart.setAttribute('aria-label', `${chartTitle}. Total ${fmtMoney(R.total)}`);
+    chart.innerHTML = series.map((b, i) => {
+      const h = max > 0 ? Math.max(b.total > 0 ? 3 : 0, (b.total / max) * 100) : 0;
+      return `<div class="rep-bar-slot" data-i="${i}" title="${b.long}: ${fmtMoney(b.total)} · ${b.count} cobro${b.count !== 1 ? 's' : ''}"
+                   onclick="showReportTip(${i})" onmouseenter="showReportTip(${i})">
+                <div class="rep-bar" style="height:${h}%"></div>
+              </div>`;
+    }).join('');
+    document.getElementById('rep-axis').innerHTML = series.map(b => `<span>${b.label}</span>`).join('');
+    reportCache.visibleSeries = series;
+    document.getElementById('rep-tip').innerHTML = R.count
+      ? `<span class="m">Total:</span> ${fmtMoney(R.total)}`
+      : '<span class="m">Sin cobros en este periodo</span>';
+
+    // Por tipo de servicio
+    const maxSplit = Math.max(R.totalHora, R.totalPension, 0);
+    const splitRow = (name, amt, n, color) => `
+      <div class="rep-split-row">
+        <span class="nm">${name}</span>
+        <div class="track"><div class="fill" style="width:${maxSplit ? (amt / maxSplit) * 100 : 0}%; background:${color};"></div></div>
+        <span class="amt">${fmtMoney(amt)}</span>
+      </div>
+      <div style="font-size:.68rem; color:var(--muted); margin:-.3rem 0 .2rem 78px;">${n} cobro${n !== 1 ? 's' : ''}${R.total ? ' · ' + Math.round((amt / R.total) * 100) + '%' : ''}</div>`;
+    document.getElementById('rep-split').innerHTML =
+      splitRow('Por hora', R.totalHora, R.nHora, 'var(--blue)') +
+      splitRow('Pensión',  R.totalPension, R.nPension, 'var(--amber)');
+
+    // Tabla: en "día" se listan los cobros; en los demás, el desglose por día/mes
+    const wrap = document.getElementById('rep-table-wrap');
+    if (reportPeriod === 'dia') {
+      document.getElementById('rep-table-title').textContent = 'Cobros del día';
+      document.getElementById('rep-table-sub').textContent = `${R.count} registro${R.count !== 1 ? 's' : ''}`;
+      wrap.innerHTML = R.count === 0
+        ? '<div class="empty-state" style="padding:1.2rem;"><i class="fa-regular fa-folder-open"></i><div>Sin cobros</div></div>'
+        : `<table class="rep-table">
+            <thead><tr><th>Salida</th><th>Lugar</th><th>Tipo</th><th class="r">Monto</th></tr></thead>
+            <tbody>${R.paid.map(t => `
+              <tr onclick="showTicketDetail('${t.id}')" style="cursor:pointer;">
+                <td>${new Date(t.exitTime).toLocaleTimeString('es-MX', { hour:'2-digit', minute:'2-digit' })}</td>
+                <td>${t.spot}${t.plate ? ' · ' + escapeHtml(t.plate) : ''}</td>
+                <td>${isPension(t) ? 'Pensión' : fmtDuration(calcCost(t.entryTime, new Date(t.exitTime)).diffMin)}</td>
+                <td class="r">${fmtMoney(t.amount)}</td>
+              </tr>`).join('')}
+            </tbody>
+            <tfoot><tr><td colspan="3">Total</td><td class="r">${fmtMoney(R.total)}</td></tr></tfoot>
+          </table>`;
+    } else {
+      const unit = reportPeriod === 'anio' ? 'Mes' : 'Día';
+      document.getElementById('rep-table-title').textContent = `Desglose por ${unit.toLowerCase()}`;
+      const rows = R.series.filter(b => b.count > 0);
+      document.getElementById('rep-table-sub').textContent = rows.length
+        ? `${rows.length} ${unit.toLowerCase()}${rows.length !== 1 ? (unit === 'Mes' ? 'es' : 's') : ''} con cobros`
+        : 'Sin cobros en este periodo';
+      wrap.innerHTML = rows.length === 0 ? '' : `
+        <table class="rep-table">
+          <thead><tr><th>${unit}</th><th class="r">Cobros</th><th class="r">Ingresos</th></tr></thead>
+          <tbody>${rows.map(b => `
+            <tr><td>${b.long.charAt(0).toUpperCase() + b.long.slice(1)}</td><td class="r">${b.count}</td><td class="r">${fmtMoney(b.total)}</td></tr>`).join('')}
+          </tbody>
+          <tfoot><tr><td>Total</td><td class="r">${R.count}</td><td class="r">${fmtMoney(R.total)}</td></tr></tfoot>
+        </table>`;
+    }
+  }
+
+  function showReportTip(i) {
+    if (!reportCache || !reportCache.visibleSeries) return;
+    const b = reportCache.visibleSeries[i];
+    if (!b) return;
+    document.querySelectorAll('.rep-bar-slot').forEach(el => el.classList.toggle('sel', el.dataset.i == i));
+    document.getElementById('rep-tip').innerHTML =
+      `<span class="m">${b.long}:</span> ${fmtMoney(b.total)} <span class="m">· ${b.count} cobro${b.count !== 1 ? 's' : ''}</span>`;
+  }
+
+  function exportReportCSV() {
+    const R = reportCache || computeReport();
+    if (!R.count) { toast('No hay cobros en este periodo', 'var(--amber)'); return; }
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const rows = [
+      ['Ticket','Tipo','Pensionado','Lugar','Placa','Fecha entrada','Hora entrada','Fecha salida','Hora salida','Minutos','Monto MXN']
+    ];
+    R.paid.forEach(t => {
+      const exit = new Date(t.exitTime);
+      rows.push([
+        t.id, isPension(t) ? 'Pensión' : 'Por hora', t.pensionName || '', t.spot, t.plate || '',
+        fmtDate(t.entryTime), fmtTime(t.entryTime), fmtDate(t.exitTime), fmtTime(t.exitTime),
+        calcCost(t.entryTime, exit).diffMin, (Number(t.amount) || 0).toFixed(2)
+      ]);
+    });
+    rows.push([]);
+    rows.push(['Total por hora', '', '', '', '', '', '', '', '', '', R.totalHora.toFixed(2)]);
+    rows.push(['Total pensión',  '', '', '', '', '', '', '', '', '', R.totalPension.toFixed(2)]);
+    rows.push(['TOTAL',          '', '', '', '', '', '', '', '', '', R.total.toFixed(2)]);
+
+    const csv = '﻿' + rows.map(r => r.map(q).join(',')).join('\r\n');   // BOM para que Excel lea acentos
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const name = `reporte-${reportPeriod}-${localDateKey(R.start)}.csv`;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    toast('✓ Reporte exportado', 'var(--green)');
+  }
+
+  function printReport() {
+    document.body.classList.add('printing-report');
+    const cleanup = () => {
+      document.body.classList.remove('printing-report');
+      window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
+    setTimeout(() => window.print(), 100);
+    setTimeout(cleanup, 60000); // respaldo por si el navegador no dispara afterprint
   }
 
   /* ════════════════════════════════════════════════════════════
@@ -1674,9 +2614,18 @@
     openModal('modal-print');
   }
 
+  // Imprime SOLO el ticket o recibo abierto (no la pantalla de fondo)
   function imprimirNormal() {
     closeModal('modal-print');
+    const target = printContext === 'entrada' ? 'modal-ticket' : 'modal-recibo';
+    document.body.dataset.print = target;
+    const cleanup = () => {
+      delete document.body.dataset.print;
+      window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
     setTimeout(() => window.print(), 150);
+    setTimeout(cleanup, 60000); // respaldo por si el navegador no dispara afterprint
   }
 
   /* ════════════════════════════════════════════════════════════
@@ -1686,7 +2635,7 @@
   ════════════════════════════════════════════════════════════ */
   async function generarTicketDigital() {
     const sourceEl = document.querySelector(
-      printContext === 'entrada' ? '#modal-ticket .ticket' : '#modal-pago .pay-card'
+      printContext === 'entrada' ? '#modal-ticket .ticket' : '#modal-recibo .ticket'
     );
     if (!sourceEl) { toast('No se encontró el ticket a compartir', 'var(--red)'); return; }
     if (typeof html2canvas !== 'function') {
@@ -1699,7 +2648,8 @@
       const canvas = await html2canvas(sourceEl, {
         backgroundColor: '#141f35',
         scale: 2,
-        useCORS: true
+        useCORS: true,
+        ignoreElements: el => el.id === 'manual-pay'   // no incluir el campo de captura de precio
       });
 
       const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
@@ -1860,6 +2810,8 @@
 
   /* ─── ESC/POS ─────────────────────────────────────────────── */
   function escpos(...bytes) { return new Uint8Array(bytes); }
+  // Las impresoras térmicas no siempre traen la página de códigos con acentos
+  function stripAccents(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function escposText(str)  {
     return new Uint8Array([...str].map(c => c.charCodeAt(0) & 0xFF));
   }
@@ -1877,7 +2829,7 @@
 
     chunks.push(escpos(GS, 0x28, 0x6B, 0x04, 0x00, 0x31, 0x41, 0x32, 0x00)); // Modelo 2
     chunks.push(escpos(GS, 0x28, 0x6B, 0x03, 0x00, 0x31, 0x43, moduleSize)); // Tamaño de módulo
-    chunks.push(escpos(GS, 0x28, 0x6B, 0x03, 0x00, 0x31, 0x45, 0x33));       // Corrección de errores H
+    chunks.push(escpos(GS, 0x28, 0x6B, 0x03, 0x00, 0x31, 0x45, 0x31));       // Corrección de errores M (QR menos denso)
     chunks.push(escpos(GS, 0x28, 0x6B, pL, pH, 0x31, 0x50, 0x30));          // Guardar datos
     chunks.push(bytes);
     chunks.push(escpos(GS, 0x28, 0x6B, 0x03, 0x00, 0x31, 0x51, 0x30));      // Imprimir QR
@@ -1909,7 +2861,13 @@
     ln(`Placa   : ${ticket.plate || '---'}`);
     ln(`Entrada : ${fmtTime(ticket.entryTime)}`);
     ln(`Fecha   : ${fmtDate(ticket.entryTime)}`);
-    ln(`Tarifa  : $20.00 MXN / hora`);
+    if (isPension(ticket)) {
+      ln(`Tipo    : PENSION`);
+      if (ticket.pensionName) ln(`Nombre  : ${stripAccents(ticket.pensionName)}`);
+      ln(`Precio  : ${ticket.pensionPrice != null ? fmtMoney(ticket.pensionPrice) + ' MXN' : 'Por definir'}`);
+    } else {
+      ln(`Tarifa  : $${PRICE_PER_HR}.00 MXN / hora`);
+    }
     ln();
     chunks.push(escpos(ESC, 0x61, 0x01));              // Center
     chunks.push(...buildQRCodeESCPOS(encodeQR(ticket)));
@@ -1948,13 +2906,18 @@
     ln(`Entrada : ${fmtTime(t.entryTime)}`);
     ln(`Salida  : ${fmtTime(exitISO)}`);
     ln(`Tiempo  : ${fmtDuration(diffMin)}`);
-    ln(`Horas   : ${hours} (fraccion incluida)`);
-    ln(`Tarifa  : $20.00 / hora`);
+    if (isPension(t)) {
+      ln(`Tipo    : PENSION`);
+      if (t.pensionName) ln(`Nombre  : ${stripAccents(t.pensionName)}`);
+    } else {
+      ln(`Horas   : ${hours} (fraccion incluida)`);
+      ln(`Tarifa  : $${PRICE_PER_HR}.00 / hora`);
+    }
     ln('------------------------');
     chunks.push(escpos(ESC, 0x61, 0x01));
     chunks.push(escpos(ESC, 0x45, 0x01));
     chunks.push(escpos(GS,  0x21, 0x11));
-    ln(`TOTAL: $${amount}.00 MXN`);
+    ln(`TOTAL: ${fmtMoney(amount)} MXN`);
     chunks.push(escpos(GS,  0x21, 0x00));
     chunks.push(escpos(ESC, 0x45, 0x00));
     ln();
@@ -1996,8 +2959,8 @@
         if (!t) throw new Error('Ticket no encontrado');
         chunks = buildTicketESCPOS(t);
       } else {
-        // Usar el último ticket pagado (el más reciente con status='paid')
-        const paid = Object.values(state.tickets)
+        // Usar el recibo abierto; si no hay, el último ticket pagado
+        const paid = (currentReceiptId && state.tickets[currentReceiptId]) || Object.values(state.tickets)
           .filter(x => x.status === 'paid')
           .sort((a, b) => new Date(b.exitTime) - new Date(a.exitTime))[0];
         if (!paid) throw new Error('No hay recibo reciente');
